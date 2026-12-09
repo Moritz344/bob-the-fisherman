@@ -483,7 +483,7 @@ async function createWindow() {
 
 function loadAngularRoute(window, route = "") {
   if (process.env.ELECTRON_DEV) {
-    window.loadURL(`http://localhost:4200/${route}`);
+    window.loadURL(`http://localhost:4200/#/${route}`);
   } else {
     window.loadFile(path.join(__dirname, 'dist/bob-the-fisherman/browser/index.html'), {
       hash: '/' + route,
