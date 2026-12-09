@@ -8,7 +8,7 @@
     "start": "concurrently \"ng serve\" \"wait-on http://localhost:4200 && npm run electron-dev\"",
     "electron-dev": "cross-env ELECTRON_DEV=true electron .",
     "build": "ng build",
-    "build:electron": "ng build && electron-builder --linux AppImage",
+    "build:electron": "ng build --configuration production --base-href ./ && electron-builder --linux AppImage",
     "electron-prod": "ng build && electron .",
     "release": "standard-version"
   },
