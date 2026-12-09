@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "bob-fisher": {
+    "bob-the-fisherman": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -42,7 +42,12 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "styles": {
+                  "inlineCritical": false
+                }
+              }
             },
             "development": {
               "optimization": false,
@@ -56,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "bob-fisher:build:production"
+              "buildTarget": "bob-the-fisherman:build:production"
             },
             "development": {
-              "buildTarget": "bob-fisher:build:development"
+              "buildTarget": "bob-the-fisherman:build:development"
             }
           },
           "defaultConfiguration": "development"
