@@ -1,13 +1,15 @@
-<div class="screen">
-  <div class="topbar">
-    <button class="exit" (click)="onClose()"><img width="35" height="35" src="close.svg"></button>
+<div class="screen" (click)="onClose()"></div>
+<div class="container">
+  <div class="container-content">
+    <img src="favicon.ico">
+    <h1 style="margin: 0px">{{ aboutData().name }}</h1>
+    <p style="margin-bottom: 10px">{{ aboutData().author }}</p>
+    <p class="version">{{ aboutData().version }}</p>
   </div>
-  <div class="container">
-    <div class="about">
-      <h1>{{ data().name }}</h1>
-      <span>{{ data().version }}</span>
-      <a (click)="openGithub()">Github</a>
-    </div>
+
+  <div class="close" (click)="onClose()">
+    <button>
+      <img src="close.svg">
+    </button>
   </div>
 </div>
-

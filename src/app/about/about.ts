@@ -1,5 +1,6 @@
-import { Component,inject,signal } from '@angular/core';
-import { SettingsService } from '../settings-service'
+import { Component, inject, OnInit, output, signal } from '@angular/core';
+import { AppState } from '../app-state';
+import { SettingsService } from '../settings-service';
 
 @Component({
   selector: 'app-about',
@@ -7,26 +8,26 @@ import { SettingsService } from '../settings-service'
   templateUrl: './about.html',
   styleUrl: './about.css',
 })
-export class About {
-  private electron = inject(SettingsService);
+export class About implements OnInit {
+  public state = inject(AppState);
+  public settings = inject(SettingsService);
 
-  public data = signal<any>({});
+  aboutData = signal<any>({});
+  close = output<void>();
 
   constructor() {
     this.initData();
   }
 
-  openGithub() {
-    this.electron.openExternal("https://github.com/Moritz344");
+  ngOnInit(): void {}
+
+  async initData() {
+    const data: any = await this.settings.getAboutData();
+    this.aboutData.set(data);
   }
 
   onClose() {
-    this.electron.closeAboutWindow();
+    this.state.showAboutDialog.set(false);
+    this.close.emit();
   }
-
-  async initData() {
-    this.data.set(await this.electron.getAboutData());
-    console.log(this.data());
-  }
-
 }
