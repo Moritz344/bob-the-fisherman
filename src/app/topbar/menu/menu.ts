@@ -14,12 +14,9 @@ export class Menu {
 
   constructor() {}
 
-  onClose() {
-    this.close.emit();
-  }
-
   onAbout() {
     this.settings.openAbout();
+    this.close.emit()
   }
 
   onExitProgram() {
