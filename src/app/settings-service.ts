@@ -57,7 +57,6 @@ export class SettingsService {
 
   async saveSettings(data: any) {
     this.state.settingsSelected.set(data);
-    console.log(this.state.settingsSelected());
     return await this.electron.saveBotSettings(data);
   }
 
@@ -66,7 +65,6 @@ export class SettingsService {
   }
 
   public setStarted(value: boolean) {
-    console.log("started value", value);
     this.state.started.set(value);
   }
 
