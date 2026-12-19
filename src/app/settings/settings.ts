@@ -6,6 +6,8 @@ import { SettingsService } from '../settings-service';
 import { currentSelectedType,currentSelectedActionType } from '../models/current.model';
 import {form, FormField, FormRoot,required} from '@angular/forms/signals';
 
+// TODO: checkbox to disable notifications?
+
 @Component({
   selector: 'app-settings',
   imports: [Topbar,FormField,FormRoot],
