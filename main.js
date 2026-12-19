@@ -86,7 +86,7 @@ async function startFishingTask() {
 
      engine.setIsAllowedToStartFishing(true);
      win.webContents.send("log",{
-       msg: "Bot Started fishing",
+       msg: "Bot started fishing",
        timestamp: engine.getLogTime(),
        level: "info"
      });
