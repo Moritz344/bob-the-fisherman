@@ -4,7 +4,8 @@ export interface currentSelectedType{
   username: string,
   version: string,
   auth: string,
-  started?: boolean
+  notifications: boolean,
+  started?: boolean,
 }
 
 export interface currentSelectedActionType{

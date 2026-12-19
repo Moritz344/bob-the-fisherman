@@ -112,6 +112,10 @@ export class Electron {
     return await (window as any).electronAPI.getAboutData();
   }
 
+  async setNotifications(state: boolean) {
+    return await (window as any).electronAPI.setNotifications(state);
+  }
+
   async minimize() {
     return await (window as any).electronAPI.minimize();
   }

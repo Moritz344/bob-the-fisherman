@@ -33,6 +33,7 @@ describe('Electron', () => {
       sendMinecraftChatMessage: vi.fn(),
       openExternal: vi.fn(),
       getAboutData: vi.fn(),
+      setNotifications: vi.fn(),
       minimize: vi.fn(),
     };
 

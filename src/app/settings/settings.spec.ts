@@ -42,6 +42,7 @@ describe('Settings', () => {
       version: '1.21.11',
       username: 'fishermanbob69',
       port: 0,
+      notifications: true,
       started: false,
     });
   });

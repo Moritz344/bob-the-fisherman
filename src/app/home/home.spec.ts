@@ -42,6 +42,7 @@ describe('Home', () => {
       version: '1.21.11',
       auth: 'offline',
       port: 0,
+      notifications: true,
       started: false,
     });
   });

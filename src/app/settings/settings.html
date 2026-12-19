@@ -46,6 +46,12 @@
           </div>
         </div>
       </div>
+      <div class="row">
+        <label class="row-title" for="notifications">Notifications</label>
+        <div class="control">
+          <input id="notifications" type="checkbox" [formField]="settingsForm.notifications" (change)="saveBotGeneralSettings()">
+        </div>
+      </div>
     </form>
   </div>
 

@@ -37,6 +37,7 @@ export class AppState {
     version: "1.21.11",
     auth: "offline",
     port: 0,
+    notifications: true,
     started: false
   });
   public skinData = signal<SkinData>({ username: "", texture: "" });

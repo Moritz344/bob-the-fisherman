@@ -17,7 +17,7 @@ let win;
 let store;
 
 let shouldReconnect = true;
-
+let showNotifications = true;
 const botStartCooldown = 2000;
 
 function getFriendlyErrorMessage(err) {
@@ -163,10 +163,8 @@ async function initBot(auth,host, port,username,version) {
     const mcData = require('minecraft-data')(bot.version);
     engine.setBot(bot, mcData);
     engine.setLogFn((logMsg) => {
-      if (logMsg.level == "loot") {
-        if (!win.isFocused()) {
+      if (showNotifications && logMsg.level == "loot" && !win.isFocused()) {
           sendNotificationWhenItemCaughtOnNotFocused(logMsg);
-        }
       }
       win.webContents.send("log",logMsg);
     });
@@ -322,6 +320,10 @@ async function createWindow() {
 
   ipcMain.handle("open-external", async (_, url) => {
     await shell.openExternal(url);
+  });
+
+  ipcMain.handle("set-notifications", (_, state) => {
+    showNotifications = state;
   });
 
   ipcMain.handle("drop-loot",(_,name) => {

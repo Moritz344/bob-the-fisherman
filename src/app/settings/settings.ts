@@ -6,8 +6,6 @@ import { SettingsService } from '../settings-service';
 import { currentSelectedType,currentSelectedActionType } from '../models/current.model';
 import {form, FormField, FormRoot,required} from '@angular/forms/signals';
 
-// TODO: checkbox to disable notifications?
-
 @Component({
   selector: 'app-settings',
   imports: [Topbar,FormField,FormRoot],
@@ -21,7 +19,8 @@ export class Settings implements OnInit{
     version: "1.21.11",
     auth: "offline",
     host: "localhost",
-    started: false
+    notifications: true,
+    started: false,
   })
   public settings = inject(SettingsService);
   public state = inject(AppState);
@@ -57,6 +56,7 @@ export class Settings implements OnInit{
       version: generalSettings.version,
       username: generalSettings.username,
       port: generalSettings.port,
+      notifications: generalSettings.notifications,
       started: this.state.started()
     });
 
@@ -80,5 +80,6 @@ export class Settings implements OnInit{
     this.saved.set(true);
     this.state.settingsSelected.set(this.settingsModel());
     await this.electron.saveBotSettings(this.settingsModel());
+    await this.electron.setNotifications(this.settingsModel().notifications);
   }
 }

@@ -26,6 +26,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
   exit: () => ipcRenderer.invoke("exit"),
   sendMinecraftChatMessage: (message) => ipcRenderer.invoke("send-chat-message",message),
   getAboutData: () => ipcRenderer.invoke("get-about-data"),
+  setNotifications: (state) => ipcRenderer.invoke("set-notifications",state),
   openExternal: (link) => ipcRenderer.invoke("open-external",link),
   minimize: () => ipcRenderer.invoke("minimize"),
 });
