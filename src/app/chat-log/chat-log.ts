@@ -121,11 +121,14 @@ export class ChatLog implements OnInit{
     const commandName = input.split(" ")[0];
     const command = input.split(" ");
 
+    this.lastInput.set(input);
+    this.commandInput.set("");
+
     switch (commandName) {
       case "!start":
         this.state.currentTask.set("Fishing");
         await this.electron.setCurrentTask("Fishing");
-        await this.electron.startFishing();
+        this.electron.startFishing().catch(err => console.error("Failed to start fishing", err));
         break;
       case "!stop":
         await this.electron.stopCurrentTask(this.state.currentTask());
@@ -133,11 +136,10 @@ export class ChatLog implements OnInit{
         await this.electron.setCurrentTask("Nothing");
         break;
       case "!follow":
-        const splitCommand = this.commandInput().split(" ");
-        let player = splitCommand[1];
+        const player = command[1];
         if (!player) {
           this.state.currentTask.set("Nothing");
-        await this.electron.setCurrentTask("Nothing");
+          await this.electron.setCurrentTask("Nothing");
           return;
         }
         this.state.currentTask.set("Following");
@@ -155,12 +157,9 @@ export class ChatLog implements OnInit{
         await this.electron.dropLoot(command[1]);
         break;
       default:
-        await this.electron.sendChatMessage(this.commandInput());
+        await this.electron.sendChatMessage(input);
         break;
     }
-
-   this.lastInput.set(this.commandInput());
-   this.commandInput.set("");
   }
 
   ngOnInit(): void {
