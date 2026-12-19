@@ -34,7 +34,7 @@ describe('SettingsService', () => {
   });
 
   it('should start with an empty log', () => {
-    expect(service.logs()).toEqual([]);
+    expect(service.state.logs()).toEqual([]);
   });
 
   it('should set started state', () => {
@@ -60,8 +60,8 @@ describe('SettingsService', () => {
 
     await service.initLootItems();
 
-    expect(service.loot().length).toBe(2);
-    const cod = service.loot().find(item => item.name === 'cod');
+    expect(service.state.loot().length).toBe(2);
+    const cod = service.state.loot().find(item => item.name === 'cod');
     expect(cod?.count).toBe(3);
   });
 
@@ -73,7 +73,7 @@ describe('SettingsService', () => {
 
     service.updateLootLog({ name: 'cod', displayName: 'Cod', count: 3, msg: 'Caught Cod (3)', level: 'loot', timestamp: '' });
 
-    const cod = service.loot().find(item => item.name === 'cod');
+    const cod = service.state.loot().find(item => item.name === 'cod');
     expect(cod?.count).toBe(3);
   });
 });
