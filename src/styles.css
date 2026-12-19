@@ -40,26 +40,6 @@
   --hover-color: #646467;
 }
 
-input[type="checkbox"] {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  background: var(--ghost);
-  border-radius: 3px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-
-}
-
-input[type="checkbox"]:checked::after {
-  content: "x";
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-}
-
 
 .chat-enter-animation{
   animation: 0.5s fadeIn;
