@@ -1,9 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable,inject } from '@angular/core';
+import { AppState } from './app-state';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Electron {
+  public state = inject(AppState)
+
   async getMinecraftVersions() {
     return await (window as any).electronAPI.getMinecraftVersions();
   }
@@ -29,6 +32,7 @@ export class Electron {
   }
 
   async setCurrentTask(task: string) {
+    this.state.currentTask.set(task);
     return await (window as any).electronAPI.setCurrentTask(task);
   }
 
