@@ -1,3 +1,5 @@
+const { timestamp } = require('rxjs');
+
 const pathfinder = require('mineflayer-pathfinder').pathfinder;
 const Movements = require('mineflayer-pathfinder').Movements;
 const { GoalFollow } = require('mineflayer-pathfinder').goals;
@@ -175,7 +177,7 @@ async function depositLoot() {
       await chestContainer.deposit(item.type, null, countOfItem);
       isDepositing = true;
       logFn({
-        msg: "Deposited " + item.name + " (" + countOfItem + ")",
+        msg: "Deposited " + countOfItem + " " + item.name,
         timestamp: getLogTime(),
         level: "info"
       })
@@ -210,6 +212,11 @@ async function dropItem(name) {
   const countOfItem = bot.inventory.count(itemToDrop.type)
   try {
     await bot.toss(itemToDrop.type,itemToDrop.metadata,countOfItem);
+    logFn({
+      msg: "Dropped " + countOfItem + " " + itemToDrop.displayName ,
+      timestamp: getLogTime(),
+      level: "info"
+    })
   } catch (error) {
     logFn({
       msg: error.message,
