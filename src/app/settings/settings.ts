@@ -1,4 +1,5 @@
 import { Component,signal,inject,OnInit } from '@angular/core';
+import { AppState } from '../app-state';
 import { Topbar } from '../topbar/topbar';
 import { SettingsService } from '../settings-service';
 import { currentSelectedType,currentSelectedActionType } from '../models/current.model';
@@ -20,6 +21,7 @@ export class Settings implements OnInit{
     started: false
   })
   public settings = inject(SettingsService);
+  public state = inject(AppState);
 
   public currentSelectedAction = signal<currentSelectedActionType>({playerToFollow: "",waterMaxDistance: 10});
 
@@ -41,7 +43,7 @@ export class Settings implements OnInit{
   }
 
   initCurrentSelected() {
-    const generalSettings = this.settings.getSettings();
+    const generalSettings = this.state.settingsSelected();
     if (!generalSettings) {
       return;
     }
@@ -51,7 +53,7 @@ export class Settings implements OnInit{
       version: generalSettings.version,
       username: generalSettings.username,
       port: generalSettings.port,
-      started: this.settings.getStarted()
+      started: this.state.started()
     });
 
   }

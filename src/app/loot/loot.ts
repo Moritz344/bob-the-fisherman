@@ -1,5 +1,6 @@
 import { Component,inject,OnInit,signal } from '@angular/core';
 import { Topbar } from '../topbar/topbar';
+import { AppState } from '../app-state';
 import { SettingsService } from '../settings-service';
 import { NgOptimizedImage } from '@angular/common';
 
@@ -11,8 +12,9 @@ import { NgOptimizedImage } from '@angular/common';
 })
 export class Loot implements OnInit {
   public settings = inject(SettingsService);
-  public items = this.settings.loot;
-  public started = this.settings.started;
+  public state = inject(AppState);
+  public items = this.state.loot;
+  public started = this.state.started;
 
   constructor() {
   }

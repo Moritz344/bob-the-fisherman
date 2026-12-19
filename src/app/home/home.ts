@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ChatLog } from '../chat-log/chat-log';
 import { Topbar } from '../topbar/topbar';
+import { AppState } from '../app-state';
 import { SettingsService } from '../settings-service';
 
 
@@ -14,19 +15,20 @@ import { SettingsService } from '../settings-service';
 })
 export class Home implements OnInit {
   public settings = inject(SettingsService);
+  public state = inject(AppState);
 
-  public started = this.settings.started;
-  public currentSelected = this.settings.settingsSelected;
+  public started = this.state.started;
+  public currentSelected = this.state.settingsSelected;
   public versionData = signal([]);
 
   public isFishing = signal<boolean>(false);
   public isFollowingPlayer = signal<boolean>(false);
   public isLookingForWater = signal<boolean>(false);
 
-  public currentBotTask = this.settings.currentTask;
-  public logs = this.settings.logs;
+  public currentBotTask = this.state.currentTask;
+  public logs = this.state.logs;
 
-  public botSkinData = this.settings.skinData;
+  public botSkinData = this.state.skinData;
 
   constructor() {
     this.initBotSettings();

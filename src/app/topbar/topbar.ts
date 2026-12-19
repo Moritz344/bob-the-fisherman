@@ -1,5 +1,6 @@
 import { Component,signal,OnInit,inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { AppState } from '../app-state';
 import { SettingsService } from '../settings-service';
 import { Menu } from './menu/menu';
 
@@ -12,8 +13,9 @@ import { Menu } from './menu/menu';
 })
 export class Topbar implements OnInit {
   router = inject(Router);
+  state = inject(AppState);
   settings = inject(SettingsService);
-  public currentSelectedTab = this.settings.currentTab;
+  public currentSelectedTab = this.state.currentTab;
   public menuSelected = signal<boolean>(false);
 
   constructor() {}

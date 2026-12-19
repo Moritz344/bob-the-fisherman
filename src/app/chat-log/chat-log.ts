@@ -1,6 +1,7 @@
 import { Component,Output,EventEmitter,signal,Injector,OnInit,ElementRef,inject,ViewChild,ViewChildren,QueryList,afterNextRender,effect } from '@angular/core';
 import { CommonModule } from '@angular/common'; 
 import { FormsModule } from '@angular/forms'; 
+import { AppState } from '../app-state';
 import { SettingsService } from '../settings-service';
 
 interface BotCommand {
@@ -19,7 +20,8 @@ interface BotCommand {
 export class ChatLog implements OnInit{
   private injector = inject(Injector);
   settings = inject(SettingsService);
-  public data = this.settings.logs;
+  public state = inject(AppState);
+  public data = this.state.logs;
   @ViewChild("container") container!: ElementRef;
   @ViewChild("messages") messages!: ElementRef;
   @ViewChild("inputBox") input!: ElementRef;
@@ -28,13 +30,13 @@ export class ChatLog implements OnInit{
   public timeMsg: string = "";
   public msg: string = "";
   public commandInput = signal<string>("");
-  public started = this.settings.started;
+  public started = this.state.started;
 
   public commandsToUse = signal<BotCommand[]>([]);
   public foundCommands = signal<BotCommand[]>([]);
 
   public searchValue = signal<string>("");
-  public currentBotTask = this.settings.currentTask;
+  public currentBotTask = this.state.currentTask;
   public lastInput = signal<string>("");
 
 
@@ -123,7 +125,7 @@ export class ChatLog implements OnInit{
         this.settings.startFishing();
         break;
       case "!stop":
-        this.settings.stopCurrentTask(this.settings.currentTask());
+        this.settings.stopCurrentTask(this.state.currentTask());
         this.settings.setCurrentTask("Nothing");
         break;
       case "!follow":
