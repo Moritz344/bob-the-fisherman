@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppState, LogMessage } from './app-state';
+import { Electron } from './electron';
 
 @Injectable({
   providedIn: 'root',
@@ -8,13 +9,11 @@ import { AppState, LogMessage } from './app-state';
 export class SettingsService {
   public router = inject(Router);
   public state = inject(AppState);
+  public electron = inject(Electron);
 
   constructor() {
     this.initGameLogs();
     this.initBotSkinData();
-    if (this.state.started() == false) {
-      this.stopBot();
-    }
   }
 
   getLogTime() {
@@ -22,67 +21,9 @@ export class SettingsService {
     return date.getHours().toString().padStart(2, "0") + ":" + date.getMinutes().toString().padStart(2, "0") + ":" + date.getSeconds().toString().padStart(2, "0");
   }
 
-  async startFishing() {
-    return await (window as any).electronAPI.startFishing();
-  }
-
-  async exit() {
-    return await (window as any).electronAPI.exit();
-  }
-
-  async stopFishing() {
-    return await (window as any).electronAPI.stopFishing();
-  }
-
-  async stopCurrentTask(task: string) {
-    return await (window as any).electronAPI.stopCurrentTask(task);
-  }
-
-  async setCurrentTask(task: string) {
-    this.state.currentTask.set(task);
-    return await (window as any).electronAPI.setCurrentTask(task);
-  }
-
-  async followPlayer(name: string) {
-    return await (window as any).electronAPI.followPlayer(name);
-  }
-
-  async sendMinecraftChatMessage(message: string) {
-    return await (window as any).electronAPI.sendMinecraftChatMessage(message);
-  }
-
-  async stopFollowingPlayer() {
-    return await (window as any).electronAPI.stopFollowing();
-  }
-
-  async openExternal(link: string) {
-    return await (window as any).electronAPI.openExternal(link);
-  }
-
-  async dropLoot(itemName: string) {
-    this.state.loot.update((list: LogMessage[]) => list.filter((item: LogMessage) => item.name !== itemName));
-    return await (window as any).electronAPI.dropLoot(itemName);
-  }
-
-  async showHelp() {
-    return await (window as any).electronAPI.showHelp();
-  }
-
-  async findWater() {
-    return await (window as any).electronAPI.findWater();
-  }
-
-  async depositLoot() {
-    return await (window as any).electronAPI.depositLoot();
-  }
-
-  async getBotCommands() {
-    return await (window as any).electronAPI.getBotCommands();
-  }
-
   async initLootItems() {
     this.state.lootIsLoading.set(true);
-    const items = await (window as any).electronAPI.initLoot();
+    const items = await this.electron.initLoot();
     const unique_items: any = [];
     items.forEach((x: any) => {
       const exists = unique_items.find((b: any) => b.name == x.name);
@@ -117,7 +58,7 @@ export class SettingsService {
   async saveSettings(data: any) {
     this.state.settingsSelected.set(data);
     console.log(this.state.settingsSelected());
-    return await (window as any).electronAPI.saveBotSettings(data);
+    return await this.electron.saveBotSettings(data);
   }
 
   public getSettings() {
@@ -133,44 +74,12 @@ export class SettingsService {
     return this.state.started();
   }
 
-  async getLastBotActionSettings() {
-    return await (window as any).electronAPI.getActionSettings();
-  }
-
-  async getLastBotSettings() {
-    return await (window as any).electronAPI.getBotSettings();
-  }
-
-  async getVersions() {
-    return await (window as any).electronAPI.getMinecraftVersions();
-  }
-
-  async startBot(data: { host: string, port: number, version: string, auth: string, username: string }) {
-    return await (window as any).electronAPI.startBot(data.host, data.port, data.version, data.auth, data.username);
-  }
-
-  async stopBot() {
-    return await (window as any).electronAPI.stopBot();
-  }
-
-  async minimizeWindow() {
-    return await (window as any).electronAPI.minimize();
-  }
-
   public getCurrentLogs() {
     return this.state.logs();
   }
 
-  public showFormsError(msg: string) {
-    (window as any).electronAPI.showError("Forms Error", msg);
-  }
-
   async openAbout() {
     this.state.showAboutDialog.set(true);
-  }
-
-  async getAboutData() {
-    return (window as any).electronAPI.getAboutData();
   }
 
   async updateLootLog(entry: LogMessage) {
@@ -187,7 +96,7 @@ export class SettingsService {
   }
 
   async initBotSkinData() {
-    (window as any).electronAPI.botSkinData((data: { texture: string, username: string }) => {
+    this.electron.botSkinData((data: { texture: string, username: string }) => {
       if (this.state.settingsSelected().auth == "offline") {
         this.state.skinData.set({ texture: "404.png", username: data.username });
         return;
@@ -197,21 +106,21 @@ export class SettingsService {
   }
 
   private async initGameLogs() {
-    (window as any).electronAPI.log(async (entry: LogMessage) => {
+    this.electron.onLog(async (entry: LogMessage) => {
       if (entry.level == "loot") {
         this.updateLootLog(entry);
       } else if (entry.level == "error") {
-        this.stopCurrentTask(this.state.currentTask());
+        await this.electron.stopCurrentTask(this.state.currentTask());
         this.state.started.set(false);
-        this.stopBot();
+        await this.electron.stopBot();
       } else if (entry.level == "warn") {
-        this.stopCurrentTask(this.state.currentTask())
-        this.setCurrentTask("Nothing");
+        await this.electron.stopCurrentTask(this.state.currentTask())
+        await this.electron.setCurrentTask("Nothing");
       } else if (entry.level == "info") {
         if (entry.msg.startsWith("Bot spawned") && !this.state.started()) {
           this.state.started.set(true);
           if (this.state.currentTask() != "Fishing") {
-            this.setCurrentTask("Nothing");
+            await this.electron.setCurrentTask("Nothing");
           }
         }
       }
