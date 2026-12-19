@@ -1,5 +1,6 @@
 import { Component,signal,inject,OnInit } from '@angular/core';
 import { AppState } from '../app-state';
+import { Electron } from '../electron';
 import { Topbar } from '../topbar/topbar';
 import { SettingsService } from '../settings-service';
 import { currentSelectedType,currentSelectedActionType } from '../models/current.model';
@@ -22,6 +23,7 @@ export class Settings implements OnInit{
   })
   public settings = inject(SettingsService);
   public state = inject(AppState);
+  public electron = inject(Electron);
 
   public currentSelectedAction = signal<currentSelectedActionType>({playerToFollow: "",waterMaxDistance: 10});
 
@@ -59,11 +61,11 @@ export class Settings implements OnInit{
   }
 
    async initVersions() {
-    const data = await this.settings.getVersions();
+    const data = await this.electron.getMinecraftVersions();
     this.versionData.set(data.reverse());
   }
 
-  saveBotGeneralSettings() {
+  async saveBotGeneralSettings() {
     if (this.settingsForm().invalid()) {
       return;
     }
@@ -74,6 +76,7 @@ export class Settings implements OnInit{
 
 
     this.saved.set(true);
-    this.settings.saveSettings(this.settingsModel());
+    this.state.settingsSelected.set(this.settingsModel());
+    await this.electron.saveBotSettings(this.settingsModel());
   }
 }

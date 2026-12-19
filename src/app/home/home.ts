@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ChatLog } from '../chat-log/chat-log';
 import { Topbar } from '../topbar/topbar';
 import { AppState } from '../app-state';
+import { Electron } from '../electron';
 import { SettingsService } from '../settings-service';
 
 
@@ -16,6 +17,7 @@ import { SettingsService } from '../settings-service';
 export class Home implements OnInit {
   public settings = inject(SettingsService);
   public state = inject(AppState);
+  public electron = inject(Electron);
 
   public started = this.state.started;
   public currentSelected = this.state.settingsSelected;
@@ -36,7 +38,7 @@ export class Home implements OnInit {
 
 
   async initBotSettings() {
-    const settings = await this.settings.getLastBotSettings();
+    const settings = await this.electron.getBotSettings();
     if (settings) {
       this.currentSelected.set(settings);
     }
@@ -45,9 +47,10 @@ export class Home implements OnInit {
   async onStart() {
     this.started.update( (x: boolean) => !x );
     if (this.started()) {
-      await this.settings.startBot(this.currentSelected());
+      const selected = this.currentSelected();
+      await this.electron.startBot(selected.host, selected.port, selected.version, selected.auth, selected.username);
     } else {
-      await this.settings.stopBot();
+      await this.electron.stopBot();
     }
   }
 

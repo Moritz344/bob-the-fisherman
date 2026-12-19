@@ -21,6 +21,7 @@ describe('ChatLog', () => {
       getBotSettings: vi.fn().mockResolvedValue(undefined),
       getActionSettings: vi.fn().mockResolvedValue(undefined),
       startFishing: vi.fn().mockResolvedValue(undefined),
+      setCurrentTask: vi.fn().mockResolvedValue(undefined),
       stopCurrentTask: vi.fn().mockResolvedValue(undefined),
       followPlayer: vi.fn().mockResolvedValue(undefined),
       depositLoot: vi.fn().mockResolvedValue(undefined),

@@ -2,6 +2,7 @@ import { Component,Output,EventEmitter,signal,Injector,OnInit,ElementRef,inject,
 import { CommonModule } from '@angular/common'; 
 import { FormsModule } from '@angular/forms'; 
 import { AppState } from '../app-state';
+import { Electron } from '../electron';
 import { SettingsService } from '../settings-service';
 
 interface BotCommand {
@@ -21,6 +22,7 @@ export class ChatLog implements OnInit{
   private injector = inject(Injector);
   settings = inject(SettingsService);
   public state = inject(AppState);
+  public electron = inject(Electron);
   public data = this.state.logs;
   @ViewChild("container") container!: ElementRef;
   @ViewChild("messages") messages!: ElementRef;
@@ -55,7 +57,7 @@ export class ChatLog implements OnInit{
   }
 
   async initBotCommands() {
-    const commands = await this.settings.getBotCommands();
+    const commands = await this.electron.getBotCommands();
     this.commandsToUse.set(commands.filter((cmd: BotCommand) => !cmd.onlyCli));
   }
 
@@ -121,33 +123,39 @@ export class ChatLog implements OnInit{
 
     switch (commandName) {
       case "!start":
-        this.settings.setCurrentTask("Fishing");
-        this.settings.startFishing();
+        this.state.currentTask.set("Fishing");
+        await this.electron.setCurrentTask("Fishing");
+        await this.electron.startFishing();
         break;
       case "!stop":
-        this.settings.stopCurrentTask(this.state.currentTask());
-        this.settings.setCurrentTask("Nothing");
+        await this.electron.stopCurrentTask(this.state.currentTask());
+        this.state.currentTask.set("Nothing");
+        await this.electron.setCurrentTask("Nothing");
         break;
       case "!follow":
         const splitCommand = this.commandInput().split(" ");
         let player = splitCommand[1];
         if (!player) {
-          this.settings.setCurrentTask("Nothing");
+          this.state.currentTask.set("Nothing");
+        await this.electron.setCurrentTask("Nothing");
           return;
         }
-        this.settings.setCurrentTask("Following");
-        this.settings.followPlayer(player);
+        this.state.currentTask.set("Following");
+        await this.electron.setCurrentTask("Following");
+        await this.electron.followPlayer(player);
         break;
       case "!deposit":
-        this.settings.setCurrentTask("Depositing");
-        this.settings.depositLoot();
+        this.state.currentTask.set("Depositing");
+        await this.electron.setCurrentTask("Depositing");
+        await this.electron.depositLoot();
         break;
       case "!drop":
-        this.settings.setCurrentTask("Drop");
-        this.settings.dropLoot(command[1]);
+        this.state.currentTask.set("Drop");
+        await this.electron.setCurrentTask("Drop");
+        await this.electron.dropLoot(command[1]);
         break;
       default:
-        this.settings.sendMinecraftChatMessage(this.commandInput());
+        await this.electron.sendChatMessage(this.commandInput());
         break;
     }
 

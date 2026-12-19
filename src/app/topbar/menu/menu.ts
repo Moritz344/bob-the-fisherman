@@ -1,4 +1,5 @@
 import { Component, EventEmitter,Output,inject } from '@angular/core';
+import { Electron } from '../../electron';
 import { SettingsService } from '../../settings-service';
 
 @Component({
@@ -10,6 +11,7 @@ import { SettingsService } from '../../settings-service';
 export class Menu {
   @Output() close = new EventEmitter<void>();
 
+  private electron = inject(Electron);
   private settings = inject(SettingsService);
 
   constructor() {}
@@ -20,7 +22,7 @@ export class Menu {
   }
 
   onExitProgram() {
-    this.settings.exit();
+    this.electron.exit();
   }
 
 }

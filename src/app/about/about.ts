@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, output, signal } from '@angular/core';
 import { AppState } from '../app-state';
-import { SettingsService } from '../settings-service';
+import { Electron } from '../electron';
 
 @Component({
   selector: 'app-about',
@@ -10,7 +10,7 @@ import { SettingsService } from '../settings-service';
 })
 export class About implements OnInit {
   public state = inject(AppState);
-  public settings = inject(SettingsService);
+  public electron = inject(Electron);
 
   aboutData = signal<any>({});
   close = output<void>();
@@ -22,7 +22,7 @@ export class About implements OnInit {
   ngOnInit(): void {}
 
   async initData() {
-    const data: any = await this.settings.getAboutData();
+    const data: any = await this.electron.getAboutData();
     this.aboutData.set(data);
   }
 

@@ -1,6 +1,7 @@
 import { Component,signal,OnInit,inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppState } from '../app-state';
+import { Electron } from '../electron';
 import { SettingsService } from '../settings-service';
 import { Menu } from './menu/menu';
 
@@ -14,6 +15,7 @@ import { Menu } from './menu/menu';
 export class Topbar implements OnInit {
   router = inject(Router);
   state = inject(AppState);
+  electron = inject(Electron);
   settings = inject(SettingsService);
   public currentSelectedTab = this.state.currentTab;
   public menuSelected = signal<boolean>(false);
@@ -24,7 +26,7 @@ export class Topbar implements OnInit {
   }
 
   async onMinimize() {
-    await this.settings.minimizeWindow();
+    await this.electron.minimize();
   }
 
   onMenu() {
@@ -32,7 +34,7 @@ export class Topbar implements OnInit {
   }
 
   onClose() {
-    this.settings.exit();
+    this.electron.exit();
   }
 
   onTab(tab: string) {

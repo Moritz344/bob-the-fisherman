@@ -1,6 +1,7 @@
 import { Component,inject,OnInit,signal } from '@angular/core';
 import { Topbar } from '../topbar/topbar';
 import { AppState } from '../app-state';
+import { Electron } from '../electron';
 import { SettingsService } from '../settings-service';
 import { NgOptimizedImage } from '@angular/common';
 
@@ -11,8 +12,9 @@ import { NgOptimizedImage } from '@angular/common';
   styleUrl: './loot.css',
 })
 export class Loot implements OnInit {
-  public settings = inject(SettingsService);
   public state = inject(AppState);
+  public electron = inject(Electron);
+  public settings = inject(SettingsService);
   public items = this.state.loot;
   public started = this.state.started;
 
@@ -20,7 +22,7 @@ export class Loot implements OnInit {
   }
 
   async onDrop(name: any) {
-    await this.settings.dropLoot(name);
+    await this.electron.dropLoot(name);
   }
 
 
