@@ -14,7 +14,6 @@ const nbt = require('prismarine-nbt');
 
 let bot;
 let win;
-let aboutWindow;
 let store;
 
 let shouldReconnect = true;
@@ -325,11 +324,6 @@ async function createWindow() {
     await shell.openExternal(url);
   });
 
-  ipcMain.handle("close-about-window",async(_,name) => {
-      aboutWindow.close();
-      aboutWindow = null;
-  });
-
   ipcMain.handle("drop-loot",(_,name) => {
     engine.dropItem(name);
   })
@@ -353,28 +347,6 @@ async function createWindow() {
         console.log("error:", error);
       }
   })
-
-  ipcMain.handle("open-about",async () => {
-   if (aboutWindow) {
-     return;
-   }
-   aboutWindow = new BrowserWindow({
-      maxWidth: 400,
-      maxHeight: 200,
-      frame: false,
-      parent: win,
-      modal: true,
-      webPreferences: {
-        nodeIntegration: false,
-        contextIsolation: true,
-        enableRemoteModule: false,
-        preload: path.join(__dirname, "preload.js"),
-      },
-    });
-
-    //aboutWindow.openDevTools();
-    loadAngularRoute(aboutWindow, "about");
-});
 
   ipcMain.handle("stop-current-task",(_,task) => {
     engine.stopCurrentTask(task);
@@ -480,17 +452,6 @@ async function createWindow() {
     win.loadFile(path.join(__dirname, "dist/bob-the-fisherman/browser/index.html"));
   }
 }
-
-function loadAngularRoute(window, route = "") {
-  if (process.env.ELECTRON_DEV) {
-    window.loadURL(`http://localhost:4200/#/${route}`);
-  } else {
-    window.loadFile(path.join(__dirname, 'dist/bob-the-fisherman/browser/index.html'), {
-      hash: '/' + route,
-    });
-  }
-}
-
 
 app.whenReady().then(async () => {
   await initStore();
