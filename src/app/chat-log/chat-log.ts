@@ -123,6 +123,7 @@ export class ChatLog implements OnInit{
         this.settings.startFishing();
         break;
       case "!stop":
+        this.settings.stopCurrentTask(this.settings.currentTask());
         this.settings.setCurrentTask("Nothing");
         break;
       case "!follow":
