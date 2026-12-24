@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.187](https://github.com/Moritz344/bob-the-fisherman/compare/v0.0.186...v0.0.187) (2026-12-24)
+
+
+### Features
+
+* add log when bot dropped items and change the log when depositing items => moved the count of the item before the name and removed parentheses ([768d85c](https://github.com/Moritz344/bob-the-fisherman/commit/768d85c5d50270830a0eba236951f2160b494847))
+* create about dialog ([1f0fb58](https://github.com/Moritz344/bob-the-fisherman/commit/1f0fb5847958b96a0ffee8d0ac859e964078d1d3))
+* create notifications setting ([eeb8478](https://github.com/Moritz344/bob-the-fisherman/commit/eeb8478ab4bf163d2113cb5d8974218fa663d1f0))
+
+
+### Bug Fixes
+
+* command input not resetting when using some commands ([e6ab2bf](https://github.com/Moritz344/bob-the-fisherman/commit/e6ab2bf20d438805d0bbf865614c182d92771443))
+* stop command not working ([d7c0162](https://github.com/Moritz344/bob-the-fisherman/commit/d7c0162dce60b1298bde2e9b2d9eb9f6cb0dd7bf))
+
 ### [0.0.186](https://github.com/Moritz344/bob-the-fisherman/compare/v0.0.185...v0.0.186) (2026-09-21)
 
 
