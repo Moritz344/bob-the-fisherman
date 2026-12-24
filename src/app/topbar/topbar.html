@@ -4,10 +4,11 @@
 }
 <div class="container">
   <div class="options-container">
-    <button (click)="onTab('')" [class.active]="currentSelectedTab() == ''"><img src="home.svg">Home </button>
+    <button (click)="onTab('')" [class.active]="currentSelectedTab() == ''"><img height="50" src="home.svg">Home </button>
     <button (click)="onTab('log')"  [class.active]="currentSelectedTab() == 'log'"><img src="log.svg">Log</button>
     <button (click)="onTab('loot')" [class.active]="currentSelectedTab() == 'loot'"><img src="loot.svg">Loot</button>
-    <button (click)="onTab('settings')" [class.active]="currentSelectedTab() == 'settings'" style="width: 110px"><img src="settings.svg">Settings</button>
+    <button (click)="onTab('settings')" [class.active]="currentSelectedTab() == 'settings'" style="width: 110px">
+    <img height="50"src="settings.svg">Settings</button>
   </div>
    <div class="options-right">
     <button class="button-with-bg" (click)="onMinimize()" ><img src="minimize.svg"></button>
