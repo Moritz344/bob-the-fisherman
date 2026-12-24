@@ -3,8 +3,8 @@
     <input placeholder="Search..." spellcheck="false" [(ngModel)]="searchValue" (keyup)="onSearchLogs()">
     <button title="Clear logs" (click)="clear()"><img src="clear.svg"></button>
     <button title="Scroll to the Bottom" (click)="scrollToBottom()"><img src="bottom.svg"></button>
-    <!--<button title="test" (click)="generateTestLogs()"><img src="bottom.svg"></button>-->
   </div>
+  <div class="chat-container">
   <div #messages  class="message-container">
     @for (m of data(); track $index) {
       <div class="msg">
@@ -27,6 +27,17 @@
       </div>
     }
   </div>
+    <input
+    placeholder="Type '!' to see available commands"
+    [disabled]="!started()"
+    #inputBox
+    class="input-box"
+    [(ngModel)]="commandInput"
+    (keyup)="onFindCommand($event)"
+    spellcheck="false"
+    (keydown.code.enter)="onCommand()">
+  </div>
+  </div>
   @if (foundCommands().length > 0 && commandInput().startsWith("!")) {
     <div class="autocomplete-container">
       <div class="autocomplete-items">
@@ -39,15 +50,6 @@
       </div>
     </div>
   }
-  <input
-  placeholder="Type '!' to see available commands"
-  [disabled]="!started()"
-  #inputBox
-  class="input-box"
-  [(ngModel)]="commandInput"
-  (keyup)="onFindCommand($event)"
-  spellcheck="false"
-  (keydown.code.enter)="onCommand()">
-</div>
+
 
 

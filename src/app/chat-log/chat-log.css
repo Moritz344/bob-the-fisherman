@@ -13,25 +13,18 @@
   position: relative;
 }
 
+
+
 .msg{
   white-space: wrap;
 }
 
-.message-container{
-  display: flex;
-  flex-direction: column;
-  padding: 10px;
-  min-height: 0;
-  line-height: 30px;
-  height: 92%;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
+
 
 .toolbar{
   position: absolute;
   right: 0;
-  top: 0px;
+  top: 0;
   display: flex;
   flex-direction: row;
   gap: 5px;
@@ -63,14 +56,24 @@
 
 .command{
   color: var(--text-muted);
+}
 
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.message-container{
+  flex: 1; 
+  overflow-y: auto; 
+  padding: 10px;
+  line-height: 30px;
+  margin-top: 0;
 }
 
 .input-box{
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  left: 0;
   background-color: var(--surface-color);
   outline: none;
   padding: 15px;
