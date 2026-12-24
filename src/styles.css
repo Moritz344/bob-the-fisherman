@@ -37,7 +37,8 @@
   --ghost: rgba(255, 255, 255, 0.1);
   --ghost-hover: rgba(255, 255, 255, 0.15);
   --default-fontSize: 20px;
-  --hover-color: #646467;
+  --hover-color: rgba(255, 255, 255, 0.1);
+
 }
 
 
