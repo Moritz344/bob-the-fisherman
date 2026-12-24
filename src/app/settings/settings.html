@@ -1,8 +1,6 @@
 <app-topbar></app-topbar>
 
 <div class="page">
-  <h1 class="page-title">Settings</h1>
-
   <div class="settings-group">
     <form [formRoot]="settingsForm">
       <div class="row">
@@ -49,7 +47,12 @@
       <div class="row">
         <label class="row-title" for="notifications">Notifications</label>
         <div class="control">
-          <input id="notifications" type="checkbox" [formField]="settingsForm.notifications" (change)="saveBotGeneralSettings()">
+          <input
+          style="margin-right: 270px"
+          id="notifications"
+          type="checkbox"
+          [formField]="settingsForm.notifications"
+          (change)="saveBotGeneralSettings()">
         </div>
       </div>
     </form>
