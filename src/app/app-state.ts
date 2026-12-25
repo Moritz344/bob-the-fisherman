@@ -32,7 +32,7 @@ export class AppState {
   public loot = signal<LogMessage[]>([]);
   public lootIsLoading = signal<boolean>(false);
   public settingsSelected = signal<currentSelectedType>({
-    username: "fishermanbob69",
+    username: "fishermanbob",
     host: "localhost",
     version: "1.21.11",
     auth: "offline",
