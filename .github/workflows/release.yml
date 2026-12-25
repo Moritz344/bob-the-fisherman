@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install AppImage build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse2 || sudo apt-get install -y libfuse2t64
+
+      - run: npm ci
+
+      - name: Check tag matches package version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          pkg="$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$pkg" ]; then
+            echo "Tag version $tag does not match package.json version $pkg" >&2
+            exit 1
+          fi
+
+      - name: Build Angular app and AppImage
+        run: npm run build:electron
+
+      - name: Generate checksums
+        working-directory: release
+        run: sha512sum *.AppImage > SHA512SUMS
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release/*.AppImage release/SHA512SUMS --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" release/*.AppImage release/SHA512SUMS \
+              --title "$GITHUB_REF_NAME" \
+              --generate-notes
+          fi
