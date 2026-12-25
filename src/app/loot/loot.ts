@@ -4,6 +4,7 @@ import { AppState } from '../app-state';
 import { Electron } from '../electron';
 import { SettingsService } from '../settings-service';
 import { NgOptimizedImage } from '@angular/common';
+import { LogMessage } from '../app-state';
 
 @Component({
   selector: 'app-loot',
@@ -21,8 +22,11 @@ export class Loot implements OnInit {
   constructor() {
   }
 
-  async onDrop(name: any) {
-    await this.electron.dropLoot(name);
+  async onDrop(item: LogMessage) {
+    if (item.name) {
+      this.state.loot.set(this.state.loot().filter((x: LogMessage) => x != item));
+      await this.electron.dropLoot(item.name);
+    }
   }
 
 
