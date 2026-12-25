@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.188](https://github.com/Moritz344/bob-the-fisherman/compare/v0.0.187...v0.0.188) (2026-12-25)
+
+
+### Bug Fixes
+
+* loot item not instantly dissapearing after clicking on the drop button ([2862992](https://github.com/Moritz344/bob-the-fisherman/commit/2862992574c4bd9f592cf65428f5127f867cd62f))
+* when making window smaller the last element from the chat-log component was not visible ([98d5559](https://github.com/Moritz344/bob-the-fisherman/commit/98d55591b72cd6e5aec0ec6f4fcd1f53ff0ab10c))
+
 ### [0.0.187](https://github.com/Moritz344/bob-the-fisherman/compare/v0.0.186...v0.0.187) (2026-12-24)
 
 
